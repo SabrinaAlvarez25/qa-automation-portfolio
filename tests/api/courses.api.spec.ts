@@ -22,6 +22,10 @@ test('§3 · REQ-C01 · el catálogo devuelve 200 y cada curso trae los campos d
   expect(respuesta.status()).toBe(200);
   const cuerpo = await respuesta.json();
 
+  // §3: «Qué devuelve | {"courses":[...],"total":N}» — se afirma la forma, no el valor de total.
+  expect(Array.isArray(cuerpo.courses), '§3: courses tiene que ser un array').toBe(true);
+  expect(typeof cuerpo.total, '§3: total tiene que ser un número').toBe('number');
+
   // §3: «Campos de cada curso: id, title, description, level, duration, prerequisiteId, maxStudents, enrolled, icon»
   for (const curso of cuerpo.courses) {
     for (const campo of ['id', 'title', 'description', 'level', 'duration', 'prerequisiteId', 'maxStudents', 'enrolled', 'icon']) {
