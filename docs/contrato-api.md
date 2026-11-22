@@ -43,6 +43,7 @@
 | GET | `/api/auth/me` | **observación en Network** — no está documentado | quién es la sesión actual |
 | GET | `/api/progress` | **observación en Network** — no está documentado | inscripciones y progreso |
 | GET | `/api/students` | **observación en Network** — 2026-08-18. REQ-N01 a N03 describen la pantalla `/estudiantes`, no el endpoint | listado paginado de estudiantes; acepta `?page=` y `?pageSize=` |
+| POST | `/api/upload` | **observación en Network** — 20/11/2026. REQ-U01 a U03 describen la pantalla `/perfil`, no el endpoint | subir el CV; recibe el archivo en el campo `file` (multipart/form-data); responde `message`, `filename`, `type`, `sizeBytes` |
 
 > **Ya hay una lección acá.** De los cinco endpoints que existen, **la documentación nombra dos**.
 > Los otros tres aparecieron mirando la pestaña Network mientras alguien usaba la aplicación. Un

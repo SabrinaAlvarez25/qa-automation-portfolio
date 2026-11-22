@@ -254,3 +254,20 @@ aquello?"*, la respuesta tiene que ser una razón escrita, no *"lo puso la IA"* 
 Este archivo es **vivo**: se revisa cuando el producto cambia, cuando cambia el equipo o cuando una
 decisión envejece. Una estrategia de hace seis meses que nadie tocó no es una estrategia: es un
 documento.
+
+
+
+---
+
+## 10. Proyecto final · Subida de CV
+
+> La consigna del proyecto final pide esta sección como «nueva §7». En este archivo la §7 ya existía
+> (cómo se prioriza con la skill), así que va como §10 para no modificar lo escrito en la cursada.
+
+**Zona:** Subida de CV · `/perfil` · REQ-U01 a REQ-U03
+**Fuente de verdad:** `https://playground.calidadsinhumo.com/documentacion`, sección 9
+**Endpoint:** `POST /api/upload` (observado en Network el 20/11/2026, ver `docs/contrato-api.md` §0)
+
+### 10.1 Riesgo principal
+
+Si el sistema acepta cualquier archivo y además confirma «CV subido correctamente», una estudiante que se equivocó de archivo cree que su CV quedó cargado y puede perder una oportunidad sin saber por qué. Para la academia, aceptar archivos que no son PDF o que superan los 2 MB abre la puerta a archivos con virus y a archivos pesados que ocupan espacio, y pone en riesgo la confianza de quienes reciben esos CV.
