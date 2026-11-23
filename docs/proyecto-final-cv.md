@@ -76,3 +76,14 @@ Dónde quedó oficialmente: `docs/estrategia-automatizacion.md` → §10.2
 - Probé el .txt a mano para no quedarme con una suposición de la skill.
 - Respaldo: Clase 7, las tres preguntas (¿para qué? ¿cuándo? ¿qué bug atraparía que no atrape otro?).
 Dónde quedó oficialmente: `docs/estrategia-automatizacion.md` → §10.3
+
+
+## Pieza 1 · Alcance y qué no demuestra
+
+Fecha: 23/11/2026
+Dónde quedó oficialmente: `docs/estrategia-automatizacion.md` → §10.4 y §10.5
+
+- Entra: zona CV, partición y valores límite, U1 a U5 automatizados, API + E2E + integrado, los rojos con `test.fail()`.
+- No entra: U6 automático (redundante, va a mano), ideas sin fuente, otras zonas, accesibilidad (pendiente, opcional).
+- No demuestra: que el CV se guarde, que distinga un PDF real, protección contra virus, otros navegadores, estabilidad en el tiempo.
+- Recordatorio: al terminar los tests, actualizar §10.4 a lo que realmente quedó.

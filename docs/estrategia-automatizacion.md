@@ -316,3 +316,31 @@ Puntajes propuestos por `.agents/skills/priorizar-automatizacion` (corrida del 2
 **Filas firmadas:** 6 de 6
 **Quién propuso los puntajes:** `.agents/skills/priorizar-automatizacion` · corrida del 22/11/2026
 **Lo que NO firmo todavía, y qué dato me falta:** la estabilidad de las 6 filas. Me falta saber si la docente tiene previsto cambiar `/perfil` o la sección 9 de la spec.
+
+
+### 10.4 Alcance
+
+> Plan al 22/11/2026. Lo actualizo cuando termine los tests.
+
+**Qué voy a probar, y por qué:**
+- **Solo la página de subida de CV** (`/perfil`): la pantalla y lo que le envía al servidor (`POST /api/upload`). La consigna pide elegir una zona y esta es la mía.
+- **Dos formas de elegir las pruebas:** separar los archivos en grupos (PDF y no PDF) y probar justo en el límite de tamaño (2 MB).
+- **5 pruebas automáticas** (U1 a U5 de §10.3): un ejemplo de cada grupo y los dos lados del límite.
+- **De tres formas:** directo al servidor (API), por la pantalla como lo haría una persona (E2E) y una que combina las dos (integrado).
+- **Las pruebas que hoy fallan también entran.** Si encontré un error, la prueba se queda, marcada como error conocido, con su número y su fecha. No se borra para que todo dé verde.
+
+**Qué no voy a probar, y por qué:**
+- **El PDF de 2.5 MB (U6) en forma automática:** ya lo cubre U5. Lo pruebo a mano.
+- **Subir sin archivo y que el selector muestre todos los archivos:** la documentación no dice qué debería pasar, así que no tengo con qué comparar.
+- **Otras páginas del producto:** la consigna pide una zona y tengo tiempo hasta el 30/11/2026. Prefiero probar poco y bien.
+- **Accesibilidad:** es opcional según la docente. Lo decido al final, si me queda tiempo.
+
+
+### 10.5 Qué no demuestra mi suite
+
+Aunque todos los tests den el resultado esperado, la suite **no** demuestra:
+- **Que el CV quede guardado y se pueda abrir después.** Los tests verifican si el sistema acepta o rechaza el archivo; no observé ninguna pantalla ni endpoint que muestre el CV subido.
+- **Que el sistema distinga un PDF real de otro archivo con nombre o tipo de PDF.** Los archivos de prueba los genera el test y la spec no dice cómo se decide si un archivo es PDF.
+- **Que el sistema esté protegido contra archivos con virus.** Es parte de mi riesgo principal (§10.1), pero ningún test lo verifica.
+- **Que funcione en otros navegadores.** La suite corre solo en Chromium (`playwright.config.ts`).
+- **Que el comportamiento se mantenga en el tiempo.** El producto es de la docente: cada resultado vale para la fecha de su run.
