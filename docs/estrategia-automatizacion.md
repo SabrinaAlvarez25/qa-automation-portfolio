@@ -271,3 +271,48 @@ documento.
 ### 10.1 Riesgo principal
 
 Si el sistema acepta cualquier archivo y además confirma «CV subido correctamente», una estudiante que se equivocó de archivo cree que su CV quedó cargado y puede perder una oportunidad sin saber por qué. Para la academia, aceptar archivos que no son PDF o que superan los 2 MB abre la puerta a archivos con virus y a archivos pesados que ocupan espacio, y pone en riesgo la confianza de quienes reciben esos CV.
+
+
+### 10.2 Candidatos de mi zona
+
+| # | Candidato | Fuente |
+|---|---|---|
+| U1 | Un PDF válido de menos de 2 MB se acepta | REQ-U01 · REQ-U02 |
+| U2 | Una imagen (.png o .jpg) se rechaza | REQ-U02 |
+| U3 | Un archivo de texto (.txt) se rechaza | REQ-U02 |
+| U4 | Un PDF de exactamente 2 MB se acepta | REQ-U03 («inclusive») |
+| U5 | Un PDF apenas por encima de 2 MB se rechaza | REQ-U03 |
+| U6 | Un PDF de 2.5 MB se rechaza | REQ-U03 |
+
+**Ideas sin fuente** (la spec no las cubre; no se puntúan):
+- Enviar sin archivo: hoy responde 500. Observado el 20/11/2026.
+- El selector de archivos no filtra por PDF. Observado el 20/11/2026.
+
+
+### 10.3 Backlog priorizado de mi zona
+
+Puntajes propuestos por `.agents/skills/priorizar-automatizacion` (corrida del 22/11/2026). Decisión y razón, mías.
+
+| # | Candidato | Fuente | Frec | Estab | Riesgo | Mant | Total | Zona | Decisión (mía) | Razón (mía) | Qué cambiaría mi decisión |
+|---|---|---|---:|---:|---:|---:|---:|---|---|---|---|
+| U1 | Un PDF válido de menos de 2 MB se acepta | REQ-U01 · REQ-U02 | 3 | SIN CONTEXTO | 3 | 3 | — | — | AUTOMATIZAR YA | Manda el riesgo: es el único test que verifica que una estudiante puede subir un CV válido; si al corregir la validación se rompen todas las subidas, solo este lo detecta. Evidencia: el 20/11/2026 un PDF de 0,37 MB respondió 200 y «CV subido correctamente». Es barato (el test genera el PDF) y es la base del flujo E2E. | Que la docente anuncie un rediseño de `/perfil`: la estabilidad bajaría y esperaría a que termine. |
+| U2 | Una imagen (.png o .jpg) se rechaza | REQ-U02 | 3 | SIN CONTEXTO | 3 | 3 | — | — | AUTOMATIZAR YA | Manda el riesgo: es mi riesgo principal (§10.1) y el único test que vigila que no entren imágenes. Evidencia: el 20/11/2026 una imagen .png respondió 200 y «CV subido correctamente». Hoy va a fallar y ese es el hallazgo: cuando confirme el bug, lo marco con `test.fail()`, su número y su fecha (consigna, pieza 8 y regla 2). | Que la spec cambie y acepte imágenes, o que al analizarlo confirme que no es un bug. |
+| U3 | Un archivo de texto (.txt) se rechaza | REQ-U02 | 3 | SIN CONTEXTO | 3 | 3 | — | — | AUTOMATIZAR YA | Parece repetido con U2, pero no lo es: si corrigen el bug solo para imágenes, U2 pasa y el texto sigue entrando; solo este lo detectaría. La spec nombra el texto explícitamente («imagen, texto, etc.»). Evidencia: el 22/11/2026 un .txt respondió 200 y «CV subido correctamente». Mismo tratamiento que U2 con `test.fail()`. | Que la validación quede corregida para cualquier tipo que no sea PDF y U2 lo demuestre: ahí U3 pasaría a redundante. |
+| U4 | Un PDF de exactamente 2 MB se acepta | REQ-U03 («inclusive») | 3 | SIN CONTEXTO | 3 | 3 | — | — | AUTOMATIZAR YA | Manda el valor límite: es el único test que detecta si, al corregir el bug, el límite queda demasiado estricto y rechaza un PDF de 2 MB justo, que la spec dice que se acepta. U1 y U5 no lo detectarían. Todavía no tengo evidencia propia de este borde; antes de escribir el test defino cuántos bytes son 2 MB (pregunta abierta). | Que no pueda resolver cuántos bytes son 2 MB: lo dejaría como EXPLORATORIO hasta definirlo. |
+| U5 | Un PDF apenas por encima de 2 MB se rechaza | REQ-U03 | 3 | SIN CONTEXTO | 3 | 3 | — | — | AUTOMATIZAR YA | Manda el valor límite: es el otro lado del borde y el único que detecta un límite mal puesto, aunque sea por poco. Evidencia: el 20/11/2026 un PDF de 2.274.274 bytes respondió 200 y «CV subido correctamente». Hoy va a fallar: cuando confirme el bug, lo marco con `test.fail()`. | Que la spec cambie el tamaño máximo. |
+| U6 | Un PDF de 2.5 MB se rechaza | REQ-U03 | 3 | SIN CONTEXTO | 3 | 3 | — | — | PROBAR A MANO | Es redundante con U5: cualquier bug de tamaño que atrape U6 ya lo atrapa U5, que está más cerca del límite (Clase 7: «¿qué bug atraparía que no atrape otro?»). Como la spec nombra el 2.5 MB textual, lo dejo como verificación manual en vez de cargar la suite con un test repetido. | Que se elimine U5, o que U5 y U6 empiecen a dar resultados distintos. |
+
+**Lo que cambié de la propuesta de la skill:**
+- **Riesgo de U4: de 2 a 3.** Si U4 falla, una estudiante con un CV válido no lo puede subir: es la misma consecuencia que U1, que la skill puntuó con 3.
+- **U3 «no verificable hoy»:** la skill lo supuso sin evidencia. Lo probé a mano el 22/11/2026 y lo confirmé.
+- **U2, U3 y U5 «no verificables hoy»:** no lo acepto. Sí son verificables: el test corre y muestra la diferencia con la spec. Que hoy fallen es el hallazgo (regla 1: «La spec manda»).
+
+**Por qué no hay Total ni Zona:** la estabilidad quedó `SIN CONTEXTO` porque el producto es de la docente y no conozco su calendario de cambios. Prefiero dejarlo así antes que inventar un número.
+
+### Firma de esta versión del backlog
+
+**Firmo yo:** Sabrina Alvarez
+**Fecha:** 22/11/2026
+**Filas firmadas:** 6 de 6
+**Quién propuso los puntajes:** `.agents/skills/priorizar-automatizacion` · corrida del 22/11/2026
+**Lo que NO firmo todavía, y qué dato me falta:** la estabilidad de las 6 filas. Me falta saber si la docente tiene previsto cambiar `/perfil` o la sección 9 de la spec.
