@@ -173,6 +173,41 @@ estudiantes* · `/estudiantes`):
 > escribe acá y deja de ser observación.
 
 ---
+## 3-ter. POST /api/upload — agregado en el proyecto final (23/11/2026)
+
+> **Esta sección la escribió QA, no el producto.** El endpoint no está documentado: apareció en
+> Network mientras usaba `/perfil` (20/11/2026). Los REQ hablan de la pantalla; cómo los leo para la
+> API lo decidí yo, y está marcado abajo.
+
+| | |
+|---|---|
+| Ruta observada | `POST /api/upload` |
+| Qué envía | el archivo en el campo `file` (multipart/form-data) |
+| Status observado | `200` con un PDF, un `.png`, un `.txt` y un PDF de 2.274.274 bytes — 20/11/2026 y 22/11/2026 |
+| Qué devuelve | `{"message","filename","type","sizeBytes"}` |
+| ¿Necesita sesión? | **no.** `/perfil` no pide iniciar sesión |
+| REQ que lo respaldan | REQ-U01, REQ-U02 y REQ-U03 describen **la pantalla**, no el endpoint |
+
+**Los tres requerimientos, textuales** (documentación · sección 9 · `/perfil`):
+
+- **REQ-U01** — *"El formulario permite subir un archivo como CV."*
+- **REQ-U02** — *"Solo se aceptan archivos PDF. Cualquier otro tipo (imagen, texto, etc.) debe ser rechazado."*
+- **REQ-U03** — *"El tamaño máximo es 2 MB (inclusive). Un archivo de 2.5 MB debe rechazarse."*
+
+**Cómo leo los REQ para la API — decisiones mías (23/11/2026):**
+
+| Qué | Lo que espero | Por qué |
+|---|---|---|
+| Archivo aceptado | una respuesta **de éxito** (status 2xx) | REQ-U01: *"permite subir un archivo"* |
+| Archivo rechazado | una respuesta que **no es de éxito** (cualquier status que no sea 2xx) | REQ-U02 y U03 dicen *"rechazado"*, pero no dicen con qué status. No invento uno (P6 de `docs/casos-cv.md`) |
+| PDF de «2 MB justo» | **2.000.000 bytes** | entra con las dos formas de contar 2 MB |
+| PDF de «apenas más de 2 MB» | **2.097.153 bytes** | se pasa con las dos formas de contar 2 MB |
+
+> El borde exacto (¿2 MB son 2.000.000 o 2.097.152 bytes?) sigue **POR CONFIRMAR** (P3 de
+> `docs/casos-cv.md`). Con estos tamaños el test es correcto con cualquiera de las dos cuentas.
+
+---
+
 
 ## 4. Discrepancias observadas
 
