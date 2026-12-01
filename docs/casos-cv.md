@@ -67,3 +67,10 @@ Con la skill `derivar-casos-de-hu`, por partes: de qué se trata la página, reg
 | F3 | Falta probar subir varios archivos juntos | Rechazo | La spec dice «subir un archivo», no «solo uno». Sería inventar un requisito. |
 
 **Resumen:** acepté 5 y rechacé 5, cada una con su razón.
+
+## Caso 4 · probado a mano (01/12/2026)
+- Archivo: PDF de prueba de 2.621.440 bytes (2,5 MB con las dos formas de contar), no es un CV real.
+- Pasos: abrí /perfil, elegí el archivo, apreté «Subir CV» y miré Network.
+- Resultado: la pantalla mostró «CV subido correctamente» y POST /api/upload respondió 200 OK.
+- Esperado: REQ-U03 · «Un archivo de 2.5 MB debe rechazarse.»
+- Conclusión: es otra evidencia de BUG-CV-02 (reports/bugs-cv.md).

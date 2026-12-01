@@ -122,8 +122,8 @@ Pasos manuales equivalentes en pantalla *(armados desde la dirección `/perfil`,
 | | |
 |---|---|
 | **Dónde** | `POST /api/upload` (`https://playground.calidadsinhumo.com/api/upload`) |
-| **Dato** | **API (23/11/2026):** `cv-grande.pdf` (`application/pdf`, `Buffer.alloc(2_097_153)`) en el campo `file` (`multipart/form-data`) · **Prueba a mano (20/11/2026):** PDF de `2.274.274` bytes |
-| **Fecha y quién lo vio** | `20/11/2026` (prueba a mano, PDF de `2.274.274` bytes) y `23/11/2026` (API, caso 3 de `tests/api/cv.api.spec.ts`, PDF de `2.097.153` bytes) · Sabrina Alvarez (QA) |
+| **Dato** | **API (23/11/2026):** `cv-grande.pdf` (`application/pdf`, `Buffer.alloc(2_097_153)`) en el campo `file` (`multipart/form-data`) · **Prueba a mano (20/11/2026):** PDF de `2.274.274` bytes · **Prueba a mano, caso 4 (01/12/2026):** `pdf-prueba-2.5MB.pdf`, PDF de prueba de `2.621.440` bytes (2,5 MB con las dos formas de contar), no es un CV real |
+| **Fecha y quién lo vio** | `20/11/2026` (prueba a mano, PDF de `2.274.274` bytes) y `23/11/2026` (API, caso 3 de `tests/api/cv.api.spec.ts`, PDF de `2.097.153` bytes) y `01/12/2026` (prueba a mano del caso 4 en `/perfil`, PDF de `2.621.440` bytes) · Sabrina Alvarez (QA) |
 | **Severidad** | **Alta** — decidida por Sabrina Alvarez (QA) el 01/12/2026. Razón: no respeta el límite de REQ-U03 y la academia recibe archivos más pesados de lo permitido. Es coherente con mis riesgos del paso 4, donde este riesgo (R2) es ALTO. |
 
 **Esperado** — `docs/casos-cv.md` (`REQ-U03`, copiado textual de la spec §9) y `docs/contrato-api.md` §3-ter:
@@ -169,6 +169,12 @@ Registro de fallo en `reports/api-agent-report-cv.md`:
 
 *(En `docs/estrategia-automatizacion.md` §10.3: «el 20/11/2026 un PDF de 2.274.274 bytes respondió 200 y «CV subido correctamente»).*
 
+3. **Prueba a mano del caso 4 · `01/12/2026` (`docs/casos-cv.md`, sección «Caso 4 · probado a mano»):** es el ejemplo exacto que nombra la spec («Un archivo de 2.5 MB debe rechazarse»).
+
+> Resultado: la pantalla mostró «CV subido correctamente» y POST /api/upload respondió 200 OK.
+
+Copiado de la pestaña Network de DevTools: `Request URL https://playground.calidadsinhumo.com/api/upload` · `Request Method POST` · `Status Code 200 OK` · `Date Tue, 01 Dec 2026 18:16:13 GMT` · `Content-Length 2621639` (el pedido completo: el archivo de `2.621.440` bytes más el envoltorio del formulario).
+
 **Para reproducirlo:**
 
 ```bash
@@ -177,7 +183,7 @@ npx playwright test tests/api/cv.api.spec.ts
 
 Pasos manuales equivalentes en pantalla *(armados desde la dirección `/perfil`, `evidence/perfil-form.html` y los datos anteriores; no ejecutados en este turno al redactar el reporte)*:
 1. Abrir `https://playground.calidadsinhumo.com/perfil`.
-2. Seleccionar en el campo `Archivo (PDF, máx 2 MB)` un archivo PDF mayor a 2 MB (`2.097.153` bytes o `2.274.274` bytes).
+2. Seleccionar en el campo `Archivo (PDF, máx 2 MB)` un archivo PDF mayor a 2 MB (`2.097.153`, `2.274.274` o `2.621.440` bytes).
 3. Hacer clic en `Subir CV` y observar la respuesta de `POST /api/upload` en Network.
 
 **Estado en la suite:** el caso 3 está marcado con `test.fail()` por decisión de la QA en `tests/api/cv.api.spec.ts`. Cuando el bug se corrija, pasará y Playwright lo reportará como *expected to fail* para retirar la marca.
@@ -198,7 +204,7 @@ Pasos manuales equivalentes en pantalla *(armados desde la dirección `/perfil`,
 - **Archivo `.jpg` (`BUG-CV-01`):** la fila `U2` menciona `.png o .jpg`, pero la evidencia registrada prueba `.png` y `.txt`; un archivo `.jpg` queda `SIN COMPROBAR`.
 - **Salida detallada del error individual para los casos 2 y 3 en `reports/api-agent-report-cv.md`:** el reporte de corrida copia completo únicamente el *Primer error (Caso 1)*; el detalle individual del assertion error para `texto.txt` (caso 2) y `cv-grande.pdf` de `2.097.153` bytes (caso 3) proviene de la tabla «Fallos clasificados» de `reports/api-agent-report-cv.md`, no de la traza individual de stdout.
 - **Body JSON completo de `POST /api/upload` en las corridas automatizadas de falla (`23/11/2026` y `01/12/2026`):** las aserciones evalúan `respuesta.ok()`; el body completo devuelto en esas corridas no está copiado en los reportes (`SIN COMPROBAR`), aunque el texto en pantalla `CV subido correctamente` sí consta en `error-context.md` (01/12/2026) y en las pruebas a mano del 20/11/2026 y 22/11/2026.
-- **PDF de `2.097.153` bytes desde pantalla `/perfil` (`BUG-CV-02`) y PDF de `2.5 MB` (caso 4):** `BUG-CV-02` está comprobado por API con `2.097.153` bytes (`23/11/2026`) y a mano con `2.274.274` bytes (`20/11/2026`); un PDF de `2.097.153` bytes por test E2E en `/perfil` y el caso 4 manual de `2.5 MB` quedan `SIN COMPROBAR`.
+- **PDF de `2.097.153` bytes desde pantalla `/perfil` (`BUG-CV-02`):** `BUG-CV-02` está comprobado por API con `2.097.153` bytes (`23/11/2026`) y a mano con `2.274.274` bytes (`20/11/2026`) y `2.621.440` bytes (caso 4, `01/12/2026`); un PDF de `2.097.153` bytes por test E2E en `/perfil` queda `SIN COMPROBAR`. *(El caso 4 de `2.5 MB` quedó COMPROBADO a mano el 01/12/2026: ver «Obtenido», punto 3.)*
 - **Rango exacto del borde de 2 MB (`2.000.001` a `2.097.152` bytes):** el borde sigue `POR CONFIRMAR (P3)` en `docs/casos-cv.md` y `docs/contrato-api.md` §3-ter (`SIN COMPROBAR`).
 - **Corrida posterior a `test.fail()` en `tests/e2e/cv.spec.ts`:** COMPROBADA. El 01/12/2026 la QA lo corrió 3 veces seguidas (`npx playwright test tests/e2e/cv.spec.ts --repeat-each=3`): `3 passed`, las 3 veces falló como se esperaba por BUG-CV-01.
 - **Pasos manuales de reproducción armados arriba:** no fueron ejecutados en este turno al redactar este reporte.
