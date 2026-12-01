@@ -5,8 +5,9 @@ import { CursosService } from '../services/cursos.service';
 import { EstudiantesPage } from '../pages/estudiantes.page';
 import { EstudiantesService } from '../services/estudiantes.service';
 import { CvService } from '../services/cv.service';
+import { PerfilPage } from '../pages/perfil.page';
 
-export const test = base.extend<{ loginPage: LoginPage; registroPage: RegistroPage; cursos: CursosService; estudiantesPage: EstudiantesPage; estudiantes: EstudiantesService; cv: CvService }>({
+export const test = base.extend<{ loginPage: LoginPage; registroPage: RegistroPage; cursos: CursosService; estudiantesPage: EstudiantesPage; estudiantes: EstudiantesService; cv: CvService; perfilPage: PerfilPage }>({
     loginPage: async ({ page }, use) => {
         const loginPage = new LoginPage(page);
         await loginPage.goto();
@@ -28,6 +29,11 @@ export const test = base.extend<{ loginPage: LoginPage; registroPage: RegistroPa
     },
     cv: async ({ request }, use) => {
         await use(new CvService(request));
+    },
+    perfilPage: async ({ page }, use) => {
+        const perfilPage = new PerfilPage(page);
+        await perfilPage.goto();
+        await use(perfilPage);
     },
 });
 
