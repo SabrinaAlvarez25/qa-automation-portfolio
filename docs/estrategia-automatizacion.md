@@ -335,6 +335,14 @@ Puntajes propuestos por `.agents/skills/priorizar-automatizacion` (corrida del 2
 - **Otras páginas del producto:** la consigna pide una zona y tengo tiempo hasta el 30/11/2026. Prefiero probar poco y bien.
 - **Accesibilidad:** es opcional según la docente. Lo decido al final, si me queda tiempo.
 
+**Lo que hice, al 01/12/2026** (comparado con el plan de arriba):
+- **5 pruebas automáticas (U1 a U5): hechas.** Por API están las 5 (`tests/api/cv.api.spec.ts`). Por pantalla, la imagen (U2, `tests/e2e/cv.spec.ts`). Integrado, el PDF chico (U1, `tests/integrado/cv-consistencia.spec.ts`).
+- **Las tres formas: hechas.** API, E2E e integrado corren solos en el pipeline con cada push.
+- **Los rojos se quedaron, marcados:** BUG-CV-01 (API casos 1 y 2, y E2E) y BUG-CV-02 (API caso 3), con `test.fail()`, número y fecha. Reporte: `reports/bugs-cv.md`.
+- **El PDF de 2,5 MB (U6), a mano: hecho el 01/12/2026.** Lo aceptó: es otra evidencia de BUG-CV-02 (`docs/casos-cv.md`, sección «Caso 4 · probado a mano»).
+- **Lo que no probé sigue igual:** otras páginas y subir sin archivo.
+- **Accesibilidad:** todavía sin decidir.
+
 
 ### 10.5 Qué no demuestra mi suite
 
