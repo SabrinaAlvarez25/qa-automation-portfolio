@@ -469,3 +469,65 @@ El objetivo es construir un portfolio que muestre no solamente la ejecución de 
 
 
 
+
+---
+
+## 🎓 Proyecto final — Subida de CV
+
+**Zona:** Subida de CV · página `/perfil` · requerimientos REQ-U01 a REQ-U03 (documentación, sección 9).
+**Fuente de verdad:** la spec. Lo esperado de cada test sale de ahí, nunca de lo que responde el producto.
+
+### Riesgo principal
+
+Si el sistema acepta cualquier archivo y además confirma «CV subido correctamente», una estudiante que se equivocó de archivo cree que su CV quedó cargado y puede perder una oportunidad sin saber por qué.
+→ [`docs/estrategia-automatizacion.md` §10.1](docs/estrategia-automatizacion.md)
+
+### Qué probé
+
+| Capa | Qué prueba | Archivo | Resultado |
+|---|---|---|---|
+| **API** | 5 casos contra `POST /api/upload`: imagen, texto y PDF de 2 MB + 1 byte (se rechazan); PDF chico y PDF de 2 MB justo (se aceptan) | [`tests/api/cv.api.spec.ts`](tests/api/cv.api.spec.ts) | 2 verdes · 3 rojos marcados (BUG-CV-01 y BUG-CV-02) · [commit 1027780](https://github.com/SabrinaAlvarez25/qa-automation-portfolio/commit/1027780) |
+| **E2E** | Por la pantalla: elegir una imagen y apretar «Subir CV». Con Page Object y locators semánticos | [`tests/e2e/cv.spec.ts`](tests/e2e/cv.spec.ts) · [`pages/perfil.page.ts`](pages/perfil.page.ts) | Rojo marcado (BUG-CV-01) · 3 corridas seguidas, mismo resultado · [commit aa15287](https://github.com/SabrinaAlvarez25/qa-automation-portfolio/commit/aa15287) |
+| **Integrado** | El nombre y el tamaño del archivo nacen en la pantalla y el servidor los devuelve iguales | [`tests/integrado/cv-consistencia.spec.ts`](tests/integrado/cv-consistencia.spec.ts) | Verde · [commit 0a51913](https://github.com/SabrinaAlvarez25/qa-automation-portfolio/commit/0a51913) |
+| **A mano** | PDF de 2,5 MB, el ejemplo exacto de la spec | [`docs/casos-cv.md`](docs/casos-cv.md) (Caso 4) | Lo aceptó: evidencia de BUG-CV-02 · [commit 5577e97](https://github.com/SabrinaAlvarez25/qa-automation-portfolio/commit/5577e97) |
+
+Técnicas: **partición** (PDF / no PDF / muy grande) y **valores límite** (2 MB justo y 2 MB + 1 byte).
+Casos y revisión del juez: [`docs/casos-cv.md`](docs/casos-cv.md) · decisiones para la API: [`docs/contrato-api.md` §3-ter](docs/contrato-api.md).
+
+### Qué encontré
+
+| Bug | Qué pasa | REQ | Severidad (mía) |
+|---|---|---|---|
+| **BUG-CV-01** | Acepta archivos que no son PDF (imagen y texto) | REQ-U02 | Alta |
+| **BUG-CV-02** | Acepta PDF de más de 2 MB (2.097.153 bytes y 2,5 MB) | REQ-U03 | Alta |
+
+Reporte completo, con la evidencia y la razón de cada severidad: [`reports/bugs-cv.md`](reports/bugs-cv.md).
+Los tests que los muestran están marcados con `test.fail()`, su número y su fecha: no se borraron ni se cambió lo esperado.
+
+### Qué no probé, y qué no demuestra la suite
+
+- **No probé:** otras páginas (la consigna pide una zona), subir sin archivo (la spec no dice qué debería pasar) ni accesibilidad. → [§10.4](docs/estrategia-automatizacion.md)
+- **Aunque todo dé el resultado esperado, la suite no demuestra:** que el CV quede guardado, que el sistema distinga un PDF real de uno falso, que esté protegido contra virus, que funcione en otros navegadores (solo Chromium) ni que siga igual en el tiempo. → [§10.5](docs/estrategia-automatizacion.md)
+
+### Qué me propuso la IA y qué decidí yo
+
+| Paso | Skill | Qué propuso | Qué decidí yo |
+|---|---|---|---|
+| Elegir qué automatizar | `priorizar-automatizacion` | Puntajes para 6 candidatos | Subí el riesgo de U4; no acepté «no verificable hoy»; el PDF de 2,5 MB a mano. Firmado ([§10.3](docs/estrategia-automatizacion.md)) |
+| Casos | `derivar-casos-de-hu` | Casos capa por capa | Saqué «subir sin archivo» y agregué mi duda sobre el servidor (P6) |
+| Revisión | `revisar-con-rubrica` | Nota 10/12 y 10 observaciones | Acepté 5 (más detalle) y rechacé 5 (me hacían inventar) |
+| API | `generar-tests-api` | Plan de 5 tests | Aprobado con 2 cambios ([reporte](reports/api-agent-report-cv.md)) |
+| E2E | `crear-fixture-playwright` · `generar-pom` · `automatizar-caso` | Fixture, Page Object y test | Aprobé cada plan; al del test le saqué una línea que no distinguía nada ([reporte POM](reports/pom-agent-report-cv.md) · [reporte del test](reports/automatizar-caso-report-cv.md)) |
+| Integrado | `automatizar-caso` | Plan del test | Elegí el dato compartido; plan aprobado sin cambios ([reporte](reports/automatizar-caso-report-cv-integrado.md)) |
+| Bugs | `reportar-bug` | Reporte con severidad `PENDIENTE` | La severidad es mía: las dos Alta, con su razón |
+
+### Pipeline
+
+Toda la suite corre sola en GitHub Actions con cada push (`npm test`). Los rojos conocidos están marcados con `test.fail()`.
+Run propio: [#78 · verde](https://github.com/SabrinaAlvarez25/qa-automation-portfolio/actions/runs/46714091451)
+
+### Cómo correr solo esta zona
+
+```bash
+npx playwright test tests/api/cv.api.spec.ts tests/e2e/cv.spec.ts tests/integrado/cv-consistencia.spec.ts
+```
